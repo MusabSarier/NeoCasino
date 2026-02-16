@@ -1,1 +1,1 @@
-# NeoCasino
+# NeoCasino (https://neoncasino.netlify.app/)
