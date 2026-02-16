@@ -1,0 +1,638 @@
+/* =============================================================================
+   NEON CASINO PREMIUM - MAIN STYLESHEET
+   =============================================================================
+   Designed with "cyber-neon" aesthetics in mind.
+   Uses a dark theme with vibrant colors (Cyan, Purple, Pink, Green) and glassmorphism.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap");
+
+:root {
+  /* --- Color Palette --- */
+  --bg-deep: #020205; /* Deepest background color (body) */
+  --bg-dark: #080810; /* Secondary background */
+  --bg-card: rgba(255, 255, 255, 0.02); /* Glassy card background */
+
+  /* --- Neon Accents --- */
+  --neon-cyan: #00f2ff;
+  --neon-purple: #bd00ff;
+  --neon-pink: #ff007a;
+  --neon-green: #39ff14;
+  --neon-red: #ff3131;
+  --neon-yellow: #f3ba2f;
+
+  /* --- Glassmorphism Tokens --- */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(10, 10, 18, 0.8);
+  --glass-shimmer: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 100%
+  );
+
+  /* --- Typography --- */
+  --text-main: #ffffff;
+  --text-muted: #8a8a98;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: "Outfit", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Radial gradients for a subtle ambient mood */
+  background-image: radial-gradient(
+      circle at 10% 20%,
+      rgba(189, 0, 255, 0.08) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(0, 242, 255, 0.08) 0%,
+      transparent 40%
+    );
+}
+
+/* --- HEADER & PREMIUM STATS --- */
+/* The top bar containing Logo, Loan Controls, Balance, and XP */
+header {
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px); /* Strong blur for premium glass effect */
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+.logo-text {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, #8a8a98);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-wallet {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 5px 30px;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  height: 70px;
+}
+
+.stat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.xp-bar-container {
+  width: 120px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.xp-bar-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.balance-val {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+.debt-val {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neon-red);
+}
+
+/* --- MAIN GRID & GAME CARDS --- */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+.hero-section {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.hero-section h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 72px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.card-premium {
+  position: relative;
+  height: 380px;
+  background: var(--bg-card); /* Fallback */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  border-radius: 35px;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-premium:hover {
+  transform: translateY(-15px);
+  border-color: rgba(0, 242, 255, 0.5);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 242, 255, 0.1);
+}
+
+/* --- GAME CARD EMOJIS & HOVER FX --- */
+.card-emoji-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+  opacity: 0.8;
+  filter: grayscale(0.3);
+}
+
+.card-premium:hover .card-emoji-wrapper {
+  transform: scale(1.2) rotate(10deg);
+  opacity: 1;
+  filter: grayscale(0) drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+}
+
+.card-overlay-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px;
+  background: linear-gradient(to top, #020205 20%, transparent 100%);
+  z-index: 2;
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  background: rgba(0, 242, 255, 0.1);
+  border: 1px solid rgba(0, 242, 255, 0.2);
+  color: var(--neon-cyan);
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.card-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --- IN-GAME OVERLAY & ANIMATIONS --- */
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.98);
+  backdrop-filter: blur(30px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.game-window {
+  width: 100%;
+  max-width: 1000px;
+  background: #050508;
+  border: 1px solid var(--glass-border);
+  border-radius: 45px;
+  padding: 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 100px rgba(0, 242, 255, 0.05);
+}
+
+.close-btn {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover {
+  background: var(--neon-red);
+  border-color: var(--neon-red);
+  transform: rotate(90deg);
+}
+
+/* --- COMMON GAME ELEMENTS (Buttons, Inputs) --- */
+.btn-premium {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  color: #fff;
+  border: none;
+  padding: 20px 45px;
+  border-radius: 20px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 10px 25px rgba(0, 242, 255, 0.2);
+}
+.btn-premium:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 242, 255, 0.4);
+}
+
+.input-premium {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 20px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  width: 180px;
+  text-align: center;
+  outline: none;
+  transition: 0.3s;
+}
+.input-premium:focus {
+  border-color: var(--neon-cyan);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- GAME SPECIFIC STYLES --- */
+
+/* 1. Rocket Crash */
+.crash-area {
+  width: 100%;
+  height: 380px;
+  background: #000;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  margin-bottom: 40px;
+}
+.crash-mult-val {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  z-index: 5;
+  font-family: "Space Grotesk";
+}
+.rocket-svg {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  z-index: 3;
+  transition: 0.1s linear;
+  filter: drop-shadow(0 0 20px var(--neon-cyan));
+}
+
+/* Smoke Particles */
+.smoke {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: blur(4px);
+  pointer-events: none;
+  animation: smokeFade 1s forwards;
+}
+@keyframes smokeFade {
+  to {
+    transform: scale(3) translateY(20px);
+    opacity: 0;
+  }
+}
+
+/* 2. Slots Reels */
+.reels-wrapper {
+  display: flex;
+  gap: 20px;
+  margin: 40px 0;
+}
+.reel-box {
+  width: 140px;
+  height: 184px;
+  background: #0a0a0f;
+  border: 2px solid var(--glass-border);
+  border-radius: 25px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The container that moves inside the reel */
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 3s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+.reel-symbol {
+  height: 180px;
+  width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+
+/* 3. Coin Flip (3D) */
+.coin-box {
+  width: 200px;
+  height: 200px;
+  perspective: 1200px;
+  margin: 40px 0;
+}
+.coin-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 2.5s cubic-bezier(0.15, 0, 0.15, 1);
+}
+.coin-side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  background: #15151b;
+  border: 10px solid var(--neon-yellow);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 30px rgba(243, 186, 47, 0.3),
+    0 0 40px rgba(0, 0, 0, 0.5);
+}
+.coin-heads {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+.coin-tails {
+  transform: rotateY(180deg);
+}
+
+/* 4. Plinko */
+.plinko-peg {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.3;
+  box-shadow: 0 0 5px #fff;
+}
+.plinko-ball {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--neon-cyan);
+  z-index: 10;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 5. Toasts (Notifications) */
+.toast-premium-container {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 9999;
+}
+.toast-premium {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  padding: 20px 35px;
+  border-radius: 20px;
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: toastIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 6. Blackjack Cards */
+.card-bj {
+  width: 80px;
+  height: 120px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transition: transform 0.3s;
+  animation: cardDeal 0.5s ease-out;
+  border: 4px solid var(--glass-border);
+}
+@keyframes cardDeal {
+  from {
+    transform: translateY(-100px) rotate(20deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* 7. Roulette Wheel */
+#roulette-wheel {
+  transition: transform 3s cubic-bezier(0.1, 0, 0.1, 1);
+}
+
+/* 8. Mines & Dice Controls */
+.mine-tile {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mine-tile:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--neon-cyan);
+}
+
+.slider-premium {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  outline: none;
+  margin: 20px 0;
+}
+.slider-premium::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+  header {
+    padding: 0 30px;
+  }
+  .premium-wallet {
+    display: none;
+  }
+  .hero-section h1 {
+    font-size: 44px;
+  }
+  .game-window {
+    padding: 30px 15px;
+    max-width: 95vw;
+  }
+  .btn-premium {
+    padding: 15px 25px;
+    font-size: 14px;
+  }
+  .mine-tile {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+}

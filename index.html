@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON CASINO PREMIUM | L'Expérience Ultime</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 
+      HEADER SECTION 
+      Contains the Logo, Loan System, Level/XP Bar, and current Balance.
+      It uses a sticky glassmorphism effect.
+    -->
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">NEON<span>CASINO</span></div>
+      </div>
+
+      <div class="premium-wallet">
+        <!-- Loan / Bank Controls -->
+        <div class="loan-controls">
+          <button class="btn-loan" id="loan-btn" onclick="takeLoan()">EMPRUNT ($1K)</button>
+          <button class="btn-repay" id="repay-btn" onclick="repayLoan()" style="display: none;">DÉDETTE</button>
+        </div>
+        
+        <!-- Experience & Leveling Logic -->
+        <div class="stat-group">
+          <span class="stat-label" id="level-badge">NIVEAU 1</span>
+          <div class="xp-bar-container">
+            <div class="xp-bar-progress" id="xp-fill"></div>
+          </div>
+        </div>
+
+        <!-- Balance Display -->
+        <div class="stat-group" style="padding-left: 20px; border-left: 1px solid var(--glass-border);">
+          <span class="stat-label">SOLDE ACTUEL</span>
+          <span class="balance-val" id="balance-display">$10000</span>
+        </div>
+
+        <!-- Debt Display (Hidden unless active) -->
+        <div class="stat-group" id="debt-group" style="display: none; padding-left: 20px; border-left: 1px solid var(--glass-border);">
+          <span class="stat-label" style="color: var(--neon-red);">DETTE</span>
+          <span class="debt-val" id="debt-display">$0</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION: Title and slogan -->
+      <section class="hero-section">
+        <h1>NEON CASINO</h1>
+        <p>Découvrez la nouvelle norme du jeu en ligne. Graphismes 4K, retraits instantanés et sécurité maximale.</p>
+      </section>
+
+      <!-- 
+        GAME GRID 
+        The main dashboard where users select games.
+        Each card has a large emoji icon and hover effects.
+      -->
+      <div class="games-container">
+        <!-- Blackjack Card -->
+        <div class="card-premium" onclick="openGame('blackjack')">
+          <div class="card-emoji-wrapper">🃏</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Célèbre</span>
+            <h3 class="card-title">BLACKJACK</h3>
+            <p class="card-desc">Battez la banque avec stratégie. Limite max approche.</p>
+          </div>
+        </div>
+
+        <!-- Roulette Card -->
+        <div class="card-premium" onclick="openGame('roulette')">
+          <div class="card-emoji-wrapper">🎡</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Escale Luxe</span>
+            <h3 class="card-title">ROULETTE</h3>
+            <p class="card-desc">Le rouge ou le noir ? Faites vos jeux sur la roue du futur.</p>
+          </div>
+        </div>
+
+        <!-- Slots Card -->
+        <div class="card-premium" onclick="openGame('slots')">
+           <div class="card-emoji-wrapper">🎰</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Jackpot</span>
+            <h3 class="card-title">SLOTS PREMIUM</h3>
+            <p class="card-desc">Alignez les néons et décrochez le gain intergalactique.</p>
+          </div>
+        </div>
+
+        <!-- Crash Card -->
+        <div class="card-premium" onclick="openGame('crash')">
+           <div class="card-emoji-wrapper">🚀</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">High Risk</span>
+            <h3 class="card-title">ROCKET CRASH</h3>
+            <p class="card-desc">Regardez le multiplicateur s'envoler. Encaissez à temps.</p>
+          </div>
+        </div>
+
+        <!-- Mines Card -->
+        <div class="card-premium" onclick="openGame('mines')">
+           <div class="card-emoji-wrapper">💣</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Minage</span>
+            <h3 class="card-title">NEON MINES</h3>
+            <p class="card-desc">Déminez la grille et trouvez les gemmes précieuses.</p>
+          </div>
+        </div>
+
+        <!-- Plinko Card -->
+        <div class="card-premium" onclick="openGame('plinko')">
+           <div class="card-emoji-wrapper">🟢</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Détente</span>
+            <h3 class="card-title">PLINKO DROP</h3>
+            <p class="card-desc">Laissez la bille décider de votre fortune dans le labyrinthe.</p>
+          </div>
+        </div>
+
+        <!-- Dice Card -->
+        <div class="card-premium" onclick="openGame('dice')">
+           <div class="card-emoji-wrapper">🎲</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">Calcul</span>
+            <h3 class="card-title">DICE ROLL</h3>
+            <p class="card-desc">Prédisez le score et multipliez votre mise instantanément.</p>
+          </div>
+        </div>
+
+        <!-- Coin Flip Card -->
+        <div class="card-premium" onclick="openGame('coinflip')">
+           <div class="card-emoji-wrapper">🤞</div>
+          <div class="card-overlay-content">
+            <span class="card-badge">50/50</span>
+            <h3 class="card-title">VIRTUAL COIN</h3>
+            <p class="card-desc">Pile ou Face. Le choix le plus pur du casino.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 
+      GAME OVERLAY MODAL
+      This container is hidden by default. When a game is clicked, it opens here.
+      JavaScript injects the specific game HTML into #game-content.
+    -->
+    <div id="game-overlay" class="game-overlay">
+      <div class="game-window">
+        <!-- Close Button -->
+        <button class="close-btn" onclick="closeGame()">&times;</button>
+        <!-- Dynamic Game Content Area -->
+        <div id="game-content" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container (Bottom Right) -->
+    <div id="toast-container" class="toast-premium-container"></div>
+
+    <!-- Main Game Logic Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>
